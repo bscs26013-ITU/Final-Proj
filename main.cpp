@@ -47,7 +47,7 @@ int main() {
 		int timer = 0;
 		int direction = 1;
 		initialize_invader(invaders);
-		active = false;
+		bullet1.active = false;
 		cout << endl << "===== SPACE INVADERS =====" << endl;
 		cout << "1. Play game" << endl;
 		cout << "0. Exit" << endl;
@@ -55,8 +55,8 @@ int main() {
 		cin >> choice;
 		if (choice == 0) continue;
 		while (true) {
-			bulletcheck(bullet1,invaders,player1);
 			moveplayer(player1, bullet1);
+			bulletcheck(bullet1,invaders,player1);
 			cout << "\033[H"; // move cursor to topleft of screen
 			cout << " # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #" << endl;
 			for (int i = 0;i < rows;i++) {
@@ -89,11 +89,13 @@ int main() {
 			cout << "Score:" << setw(5) << player1.score << '\t';
 			cout << "Wave:" << setw(2) << wave;
 			if (invadersdead(invaders)) {
-				cout << "\033[?25l"<<"---YOU WIN---"<<endl;
+				cout << "\033[2J\033[H";
+				cout <<"---YOU WIN---"<<endl;
 				wave++;
 				bullet1.active = false;
 				direction = 1;
-				initialize_invader(invaders)
+				initialize_invader(invaders);
+				Sleep(100);
 			}
 			if (timer >= 5) {
 				moveinvader(invaders, direction);
